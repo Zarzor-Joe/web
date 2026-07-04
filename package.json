@@ -1,0 +1,14 @@
+{
+  "name": "200-day-study-calendar",
+  "version": "1.0.0",
+  "description": "A 200-day study calendar website with accounts, achievements, and a full productivity dashboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

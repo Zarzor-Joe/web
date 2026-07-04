@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>200-Day Study Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated gradient blob background (shared by auth + dashboard) -->
+  <div class="blob-bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+  <div class="bg-overlay"></div>
+  <div id="bgLayer" class="bg-layer"></div>
+
+  <!-- ═══════════════ AUTH SCREEN ═══════════════ -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="eyebrow">STUDY TRACKER</div>
+        <h1>200-Day Calendar</h1>
+        <p class="auth-sub">Track your progress. Build your streak. Earn your badges.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTabBtn">Log In</button>
+        <button class="auth-tab" id="registerTabBtn">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <input type="text" id="loginUsername" placeholder="Username" autocomplete="username" required />
+        <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required />
+        <button type="submit" class="btn wide">Log In</button>
+        <div class="auth-error" id="loginError"></div>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <input type="text" id="registerUsername" placeholder="Choose a username" autocomplete="username" required />
+        <input type="password" id="registerPassword" placeholder="Choose a password (6+ chars)" autocomplete="new-password" required />
+        <button type="submit" class="btn wide">Create Account</button>
+        <div class="auth-error" id="registerError"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════ DASHBOARD ═══════════════ -->
+  <div id="dashboard" class="dashboard hidden">
+
+    <div class="topbar">
+      <div class="topbar-group">
+        <span class="user-chip">👤 <span id="userNameLabel">-</span></span>
+        <span class="streak-chip">🔥 <span id="streakLabel">0</span>-day streak</span>
+        <button class="btn ghost" id="logoutBtn">Log Out</button>
+      </div>
+      <div class="topbar-group">
+        <button class="btn" id="uploadBtn">Upload Background(s)</button>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+        <input type="text" id="urlInput" placeholder="or paste an image URL..." />
+        <button class="btn" id="urlBtn">Set</button>
+        <button class="btn ghost" id="slideshowBtn">Slideshow: Off</button>
+        <button class="btn ghost" id="clearBgBtn">Reset BG</button>
+      </div>
+      <div class="topbar-group">
+        <label class="swatch-label">Theme
+          <input type="color" id="accentPicker" class="color-swatch" value="#f5a623" />
+        </label>
+        <button class="btn ghost" id="modeBtn">☀ Light</button>
+        <button class="btn ghost" id="collapseAllBtn" title="Minimize every widget">Collapse All</button>
+        <button class="btn ghost" id="expandAllBtn" title="Restore every widget">Expand All</button>
+        <button class="btn danger" id="clearMarksBtn">Clear Calendar</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">DAY TRACKER</div>
+      <h1>200-Day Calendar</h1>
+      <div id="clockTime" class="clock-time">--:--:--</div>
+      <div id="clockDate" class="clock-date">LOADING</div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="panel achievements-panel" data-widget="achievements">
+      <div class="panel-head">
+        <span class="panel-title">ACHIEVEMENTS</span>
+        <button class="panel-toggle" aria-label="Toggle Achievements">▾</button>
+      </div>
+      <div class="panel-collapse"><div class="panel-inner">
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div></div>
+    </div>
+
+    <!-- Daily Quote -->
+    <div class="panel quote-panel" data-widget="quote">
+      <div class="panel-head">
+        <span class="panel-title">DAILY QUOTE</span>
+        <button class="panel-toggle" aria-label="Toggle Daily Quote">▾</button>
+      </div>
+      <div class="panel-collapse"><div class="panel-inner">
+        <div id="quoteText" class="quote-text">"Loading today's quote..."</div>
+        <button class="btn ghost sm" id="quoteShuffleBtn">Another quote</button>
+      </div></div>
+    </div>
+
+    <!-- Search bar -->
+    <div class="panel search-panel" data-widget="search">
+      <div class="panel-head">
+        <span class="panel-title">QUICK SEARCH</span>
+        <button class="panel-toggle" aria-label="Toggle Search">▾</button>
+      </div>
+      <div class="panel-collapse"><div class="panel-inner">
+        <form class="search-form" id="searchForm" autocomplete="off">
+          <button type="button" class="engine-toggle" id="engineToggle" title="Switch search engine">G</button>
+          <input type="text" id="searchInput" placeholder="Search the web..." autocomplete="off" />
+          <button type="submit">Search</button>
+        </form>
+      </div></div>
+    </div>
+
+    <!-- Widgets grid -->
+    <div class="widgets-grid">
+
+      <div class="panel widget" data-widget="todo">
+        <div class="panel-head">
+          <span class="panel-title">TO-DO LIST</span>
+          <button class="panel-toggle" aria-label="Toggle To-Do List">▾</button>
+        </div>
+        <div class="panel-collapse"><div class="panel-inner">
+          <form id="todoForm" class="todo-form">
+            <input type="text" id="todoInput" placeholder="Add a task..." autocomplete="off" />
+            <button type="submit" class="btn sm">Add</button>
+          </form>
+          <ul class="todo-list" id="todoList"></ul>
+        </div></div>
+      </div>
+
+      <div class="panel widget pomodoro-widget" data-widget="pomodoro">
+        <div class="panel-head">
+          <span class="panel-title">POMODORO TIMER</span>
+          <button class="panel-toggle" aria-label="Toggle Pomodoro Timer">▾</button>
+        </div>
+        <div class="panel-collapse"><div class="panel-inner">
+          <div id="pomoMode" class="pomo-mode">FOCUS</div>
+          <div id="pomoTime" class="pomo-time">25:00</div>
+          <div class="pomo-controls">
+            <button class="btn start sm" id="pomoStartBtn">Start</button>
+            <button class="btn stop sm" id="pomoPauseBtn">Pause</button>
+            <button class="btn ghost sm" id="pomoResetBtn">Reset</button>
+          </div>
+          <div class="pomo-settings">
+            <label>Focus <input type="number" id="pomoWorkInput" min="1" max="90" value="25" /> min</label>
+            <label>Break <input type="number" id="pomoBreakInput" min="1" max="30" value="5" /> min</label>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="panel widget weather-widget" data-widget="weather">
+        <div class="panel-head">
+          <span class="panel-title">WEATHER</span>
+          <button class="panel-toggle" aria-label="Toggle Weather">▾</button>
+        </div>
+        <div class="panel-collapse"><div class="panel-inner">
+          <div id="weatherBody" class="weather-body">
+            <button class="btn sm" id="weatherLocBtn">Use my location</button>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="panel widget" data-widget="scratchpad">
+        <div class="panel-head">
+          <span class="panel-title">SCRATCHPAD</span>
+          <button class="panel-toggle" aria-label="Toggle Scratchpad">▾</button>
+        </div>
+        <div class="panel-collapse"><div class="panel-inner">
+          <textarea id="scratchpad" class="scratchpad" placeholder="Jot anything down..."></textarea>
+        </div></div>
+      </div>
+
+    </div>
+
+    <!-- Stopwatch -->
+    <div class="panel stopwatch-panel" data-widget="stopwatch">
+      <div class="panel-head">
+        <span class="panel-title">STOPWATCH</span>
+        <button class="panel-toggle" aria-label="Toggle Stopwatch">▾</button>
+      </div>
+      <div class="panel-collapse"><div class="panel-inner">
+        <div id="swTime" class="sw-time">00:00:00.0</div>
+        <div class="sw-controls">
+          <button class="btn start" id="swStartBtn">Start</button>
+          <button class="btn stop" id="swPauseBtn">Pause</button>
+          <button class="btn ghost" id="swResetBtn">Reset</button>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Media row -->
+    <div class="widgets-grid media-grid">
+      <div class="panel widget media-widget" data-widget="video">
+        <div class="panel-head">
+          <span class="panel-title">VIDEO PLAYER</span>
+          <button class="panel-toggle" aria-label="Toggle Video Player">▾</button>
+        </div>
+        <div class="panel-collapse"><div class="panel-inner">
+          <div class="media-input-row">
+            <input type="text" id="videoUrlInput" placeholder="Paste a YouTube or video file URL..." />
+            <button class="btn sm" id="videoLoadBtn">Load</button>
+          </div>
+          <div class="media-frame" id="videoFrame">
+            <span class="media-placeholder">No video loaded</span>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="panel widget media-widget" data-widget="spotify">
+        <div class="panel-head">
+          <span class="panel-title">SPOTIFY PLAYER</span>
+          <button class="panel-toggle" aria-label="Toggle Spotify Player">▾</button>
+        </div>
+        <div class="panel-collapse"><div class="panel-inner">
+          <div class="media-input-row">
+            <input type="text" id="spotifyUrlInput" placeholder="Paste a Spotify track/playlist/album link..." />
+            <button class="btn sm" id="spotifyLoadBtn">Load</button>
+          </div>
+          <div class="media-frame spotify-frame" id="spotifyFrame">
+            <span class="media-placeholder">No track loaded</span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- Quick link icons -->
+    <div class="panel icons-panel" data-widget="icons">
+      <div class="panel-head">
+        <span class="panel-title">QUICK LINKS</span>
+        <button class="panel-toggle" aria-label="Toggle Quick Links">▾</button>
+      </div>
+      <div class="panel-collapse"><div class="panel-inner">
+        <div class="icons-grid" id="iconsGrid"></div>
+      </div></div>
+    </div>
+
+    <!-- Legend -->
+    <div class="panel legend-panel" data-widget="legend">
+      <div class="panel-head">
+        <span class="panel-title">LEGEND</span>
+        <button class="panel-toggle" aria-label="Toggle Legend">▾</button>
+      </div>
+      <div class="panel-collapse"><div class="panel-inner legend-inner">
+        <span><i class="mark-dot"></i> Not started</span>
+        <span><i class="mark-dot state1"></i> In progress</span>
+        <span><i class="mark-dot state2">✓</i> Cleared</span>
+      </div></div>
+    </div>
+
+    <!-- Progress gauge -->
+    <div class="panel gauge-panel" data-widget="gauge">
+      <div class="panel-head">
+        <span class="panel-title">PROGRESS</span>
+        <button class="panel-toggle" aria-label="Toggle Progress">▾</button>
+      </div>
+      <div class="panel-collapse"><div class="panel-inner">
+        <div class="gauge-track"><div class="gauge-fill" id="gaugeFill"></div></div>
+        <div id="gaugeText" class="gauge-text">0 / 200 cleared</div>
+      </div></div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="calendar-container" id="calendarRoot"></div>
+
+    <footer>YOUR DATA SAVES AUTOMATICALLY TO YOUR ACCOUNT</footer>
+  </div>
+
+  <!-- Achievement unlock toast -->
+  <div class="unlock-toast" id="unlockToast">
+    <div class="unlock-badge">🏆</div>
+    <div>
+      <div class="unlock-title">Achievement Unlocked</div>
+      <div class="unlock-name" id="unlockName">-</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
